@@ -6,6 +6,7 @@ import org.system.view.BibliotecaView;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Scanner;
 
 public class LivroService {
@@ -27,6 +28,16 @@ public class LivroService {
             int idLivro = livroRepository.devolverLivro(idEmprestimo);
             livroRepository.alterarStatusLivro(idLivro, 1);
             System.out.println("\n|| --- DEVOLUÇÃO FEITA COM SUCESSO ----\n");
+        }catch (SQLException e){
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public void consultarLivros() {
+        try{
+            List<Livro> livros = livroRepository.listarTodosLivros();
+            BibliotecaView bibliotecaView = new BibliotecaView();
+            bibliotecaView.consultarLivros(livros);
         }catch (SQLException e){
             System.out.println(e.getMessage());
         }

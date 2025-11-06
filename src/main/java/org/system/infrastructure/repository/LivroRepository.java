@@ -91,4 +91,24 @@ public class LivroRepository {
         }
         return 0;
     }
+
+    public List<Livro> listarTodosLivros() throws SQLException {
+        List<Livro> livros = new ArrayList<>();
+        String sql = """
+                SELECT id, titulo, ano FROM livros;
+        """;
+
+        try(Connection conectar = ConexaoDatabase.conectar();
+            PreparedStatement stmt = conectar.prepareStatement(sql);){
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                String titulo = rs.getString("titulo");
+                int anoPublicacao = rs.getInt("ano");
+                Livro livro = new Livro(id, titulo, anoPublicacao);
+                livros.add(livro);
+            }
+        }
+        return livros;
+    }
 }

@@ -49,4 +49,26 @@ public class EmprestimoRepository {
         }
         return emprestimos;
     }
+
+    public Map<Integer, String> listarTodosEmprestimos() throws SQLException {
+        Map<Integer, String> emprestimos = new ConcurrentHashMap<>();
+        String sql = """
+                SELECT e.id id, l.titulo titulo, u.nome nome, e.data_emprestimo data_emprestimo
+                FROM emprestimos e
+                JOIN livros l ON e.livro_id = l.id 
+                JOIN usuarios u ON e.usuario_id = u.id 
+                """;
+        try(Connection connection = ConexaoDatabase.conectar();
+            PreparedStatement stmt = connection.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()){
+            while (rs.next()) {
+                int idEmprestimo =  rs.getInt("id");
+                String titulo = rs.getString("titulo");
+                String nome = rs.getString("nome");
+                LocalDate data_emprestimo = rs.getDate("data_emprestimo").toLocalDate();
+                emprestimos.put(idEmprestimo, "|| [" + idEmprestimo+"] Livro: "+ titulo + "\n|| " + nome + " - " + data_emprestimo);
+            }
+        }
+        return emprestimos;
+    }
 }

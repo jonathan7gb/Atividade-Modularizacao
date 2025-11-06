@@ -47,6 +47,19 @@ public class BibliotecaView {
                 case 2 -> cadastrarEmprestimo();
                 case 3 -> cadastrarUsuario();
                 case 4 -> devolverLivro();
+                case 5 -> {
+                    System.out.println("\n|| ------ CONSULTAR ------- ||");
+                    System.out.println("|| 1 - CONSULTAR LIVROS");
+                    System.out.println("|| 2 - CONSULTAR EMPRÉSTIMOS");
+                    int opcao2 = capturarOpcao("|| Sua escolha: ", sc);
+                    switch (opcao2) {
+                        case 1 -> livroService.consultarLivros();
+                        case 2 -> empService.consultarEmprestimos();
+                        default -> {
+                            System.out.println("\n|| [ERRO] -> OPÇÃO INVÁLIDA\n");
+                        }
+                    }
+                }
                 default -> {
                     System.out.println("\n|| [ERRO] -> OPÇÃO INVÁLIDA\n");
                 }
@@ -162,7 +175,7 @@ public class BibliotecaView {
                 System.out.println("\n|| ----- EMPRÉSTIMOS -----");
                 Map<Integer, String> emprestimos = emprestimoRepository.listarEmprestimos();
                 if(emprestimos.isEmpty()){
-                    System.out.println("|| [ERRO] -> Nenhum empréstimo encontrado!");
+                    System.out.println("\n|| [ERRO] -> Nenhum empréstimo encontrado!\n");
                 }else{
                     listarEmprestimos(emprestimos);
 
@@ -183,6 +196,35 @@ public class BibliotecaView {
 
             }catch (SQLException e){
                 System.out.println(e.getMessage());
+            }
+        }
+
+        public void consultarLivros(List<Livro > livros) {
+            System.out.println("\n|| ----- CONSULTAR LIVROS ----- |");
+            if (livros.isEmpty()) {
+                System.out.println("\n|| [ERRO] -> Nenhum livro encontrado!\n");
+            } else {
+                for (Livro livro : livros) {
+                    System.out.println("|| ID: " + livro.getId() + " | " + livro.getTitulo());
+                    System.out.println("|| ID: " + livro.getAutor() + " | " + livro.getAnoPublicacao());
+                    System.out.println("|| -------------------------------------------------");
+                }
+             System.out.println("");
+            }
+        }
+
+        public void consultarEmprestimos(Map<Integer, String> emprestimos){
+            System.out.println("\n|| ----- CONSULTAR EMPRÉSTIMOS ----- |");
+
+            if(emprestimos.isEmpty()){
+                System.out.println("\n|| [ERRO] -> Nenhum empréstimo encontrado!\n");
+            }else{
+
+                emprestimos.forEach((emprestimoId, emprestimo) -> {
+                    System.out.println(emprestimo);
+                    System.out.println("|| -------------------------------------------------");
+                });
+                System.out.println("");
             }
         }
 }

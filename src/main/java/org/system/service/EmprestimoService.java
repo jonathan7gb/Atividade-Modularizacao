@@ -8,6 +8,7 @@ import org.system.view.BibliotecaView;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 public class EmprestimoService {
 
@@ -19,6 +20,16 @@ public class EmprestimoService {
             emprestimoRepository.inserirEmprestimo(emprestimo);
             livroRepository.alterarStatusLivro(emprestimo.getLivroID(), 0);
             System.out.println("\n|| --- Emprestimo cadastrado com sucesso! ----\n");
+        }catch (SQLException e){
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public void consultarEmprestimos() {
+        try{
+            Map<Integer, String> emprestimos = emprestimoRepository.listarTodosEmprestimos();
+            BibliotecaView bibliotecaView = new BibliotecaView();
+            bibliotecaView.consultarEmprestimos(emprestimos);
         }catch (SQLException e){
             System.out.println(e.getMessage());
         }
